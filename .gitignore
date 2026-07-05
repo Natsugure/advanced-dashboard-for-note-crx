@@ -1,5 +1,6 @@
 # 依存関係
 node_modules/
+.pnpm-store/
 
 # ビルド出力
 dist/
@@ -36,6 +37,7 @@ Thumbs.db
 .env
 .env.local
 .env.*.local
+.env.production
 
 # 圧縮ファイル
 *.zip

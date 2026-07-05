@@ -1,7 +1,6 @@
 import { ActionIcon, Flex, Image, Menu, Title } from "@mantine/core";
 import { PiUserCircleLight } from "react-icons/pi";
 import { MdHelpOutline, /*MdSettings,*/ MdLogout } from "react-icons/md";
-import { SignOutButton } from "@clerk/chrome-extension";
 
 export function Header() {
   return (
@@ -37,11 +36,12 @@ export function Header() {
             */}
 
             <Menu.Divider />
-            <SignOutButton>
-              <Menu.Item leftSection={<MdLogout />}>
-                ログアウト
-              </Menu.Item>
-            </SignOutButton>
+            <Menu.Item
+              leftSection={<MdLogout />}
+              onClick={() => chrome.tabs.create({ url: `${process.env.VITE_WEB_APP_URL}/logout` })}
+            >
+              ログアウト
+            </Menu.Item>
           </Menu.Dropdown>
         </Menu>
       </Flex>
