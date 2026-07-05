@@ -22,7 +22,10 @@ export default defineManifest({
 
   host_permissions: [
     'https://note.com/*',
-    'http://localhost/*'
+    'http://localhost/*',
+    'https://ad4n.dev/*',
+    'https://clerk.ad4n.dev/*',
+    'emerging-lemur-20.clerk.accounts.dev',
   ],
 
   action: {
