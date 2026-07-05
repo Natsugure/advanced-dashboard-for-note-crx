@@ -16,48 +16,28 @@ export default defineManifest({
 
   permissions: [
     'storage',
-    'activeTab',
     'cookies'
   ],
 
   host_permissions: [
     'https://note.com/*',
-    'http://localhost/*',
     'https://ad4n.dev/*',
     'https://clerk.ad4n.dev/*',
-    'emerging-lemur-20.clerk.accounts.dev',
+    ...(isDev ? ['https://emerging-lemur-20.clerk.accounts.dev/*'] : []),
   ],
 
   action: {
     default_popup: 'index.html',
-    // default_icon: {
-    //   '16': 'icon16.png',
-    //   '48': 'icon48.png',
-    //   '128': 'icon128.png'
-    // }
+    default_icon: {
+      '16': 'icon16.png',
+      '48': 'icon48.png',
+      '128': 'icon128.png'
+    }
   },
 
-  // options_ui: {
-  //   page: 'options.html',
-  //   open_in_tab: true
-  // },
-
-  // background: {
-  //   service_worker: 'src/background/index.ts',
-  //   type: 'module'
-  // },
-
-  // content_scripts: [
-  //   {
-  //     matches: ['https://note.com/*'],
-  //     js: ['src/content/index.tsx'],
-  //     run_at: 'document_start'
-  //   }
-  // ],
-
-  // icons: {
-  //   '16': 'icon16.png',
-  //   '48': 'icon48.png',
-  //   '128': 'icon128.png'
-  // }
+  icons: {
+    '16': 'icon16.png',
+    '48': 'icon48.png',
+    '128': 'icon128.png'
+  }
 })
