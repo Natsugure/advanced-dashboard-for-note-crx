@@ -1,10 +1,13 @@
-import { SignInButton } from "@clerk/chrome-extension";
 import { Button, Container, Flex, Image, Stack, Title } from "@mantine/core";
 import { FiExternalLink } from "react-icons/fi";
 
 export function OnboardingPage() {
   const onClickSiteButton = () => {
     void chrome.tabs.create({ url: process.env.VITE_WEB_APP_URL})
+  }
+
+  const onClickSignIn = () => {
+    void chrome.tabs.create({ url: `${process.env.VITE_WEB_APP_URL}/login`})
   }
 
   const onClickSignUp = () => {
@@ -20,9 +23,7 @@ export function OnboardingPage() {
             <Title order={1} size="28px">Advanced Dashboard for note</Title>
           </Stack>
           <Flex gap="md" mt="md">
-            <SignInButton mode="modal">
-              <Button size="lg">ログイン</Button>
-            </SignInButton>
+            <Button size="lg" onClick={onClickSignIn}>ログイン</Button>
             <Button size="lg" onClick={onClickSignUp}>新規登録</Button>
           </Flex>
           <Button

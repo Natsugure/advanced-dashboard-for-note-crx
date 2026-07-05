@@ -59,6 +59,11 @@ export function MainPage() {
   return (
     <>
       <LoadingOverlay
+        visible={isLoading}
+        zIndex={1000}
+      />
+
+      <LoadingOverlay
         visible={isProcessing}
         loaderProps={{
           children: (
@@ -71,6 +76,7 @@ export function MainPage() {
                 <Text c="white">{progress.toFixed(1)}%</Text>
               </Flex>
               <Progress value={progress} />
+              <Text c="white">完了までこの画面を閉じないでください！</Text>
             </Container>
           ),
         }}

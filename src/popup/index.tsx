@@ -31,16 +31,21 @@ const theme = createTheme({
 });
 
 const PUBLISHABLE_KEY = process.env.VITE_CLERK_PUBLISHABLE_KEY
+const SYNC_HOST = process.env.VITE_CLERK_SYNC_HOST
 
 if (!PUBLISHABLE_KEY) {
   throw new Error('Please add the VITE_PUBLIC_CLERK_PUBLISHABLE_KEY to the .env.development file')
 } 
 
+if (process.env.NODE_ENV === "production" && !SYNC_HOST) {
+  throw new Error('Please add the VITE_CLERK_SYNC_HOST to the .env.production file')
+}
+
 const root = document.getElementById('root');
 if (root) {
   ReactDOM.createRoot(root).render(
     <React.StrictMode>
-      <ClerkProvider publishableKey={PUBLISHABLE_KEY}>
+      <ClerkProvider publishableKey={PUBLISHABLE_KEY} syncHost={SYNC_HOST}>
         <MantineProvider theme={theme}>
           <UserProvider>
             <PageProvider>
