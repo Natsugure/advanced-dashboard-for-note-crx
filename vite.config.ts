@@ -10,6 +10,9 @@ import manifest from './manifest.config.js'
 import { name, version } from './package.json'
 
 export default defineConfig({
+  define: {
+    global: 'globalThis',
+  },
   resolve: {
     alias: {
       '@': `${path.resolve(__dirname, 'src')}`,
