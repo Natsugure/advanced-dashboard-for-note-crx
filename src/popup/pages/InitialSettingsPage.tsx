@@ -6,11 +6,13 @@ import type { NoteCurrentUser } from "@/lib/noteApiSchema";
 import { useUser } from "../hooks/useUsers";
 import { MdArrowForward } from "react-icons/md"
 import { PageContext } from "../contexts/pageContext";
+import { UserContext } from "../contexts/userContext";
 
 type Step = "onboarding" | "confirmRegister" | "fetchFirstStats" | "done"
 
 export function InitialSettingsPage() {
   const { setPage } = useContext(PageContext)
+  const { setUser } = useContext(UserContext)
   const [isLoading, setIsLoading] = useState(false)
   const [step, setStep] = useState<Step>("onboarding")
   const [noteUser, setNoteUser] = useState<NoteCurrentUser | undefined>(undefined)
@@ -35,7 +37,8 @@ export function InitialSettingsPage() {
     try {
       if(!noteUser) throw new Error("noteUser is undefined")
 
-      await createUser(noteUser.id, noteUser.nickname, noteUser.urlname)
+      const user = await createUser(noteUser.id, noteUser.nickname, noteUser.urlname)
+      setUser(user)
       setStep("fetchFirstStats")
     } catch (e) {
       console.error(e)
