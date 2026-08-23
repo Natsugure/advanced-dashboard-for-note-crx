@@ -5,7 +5,7 @@ const isDev = process.env.NODE_ENV !== 'production'
 export default defineManifest({
   manifest_version: 3,
   name: 'Advanced Dashboard for note',
-  version: '1.0.0',
+  version: '1.0.1',
   description: '',
 
   ...(isDev && {
